@@ -71,6 +71,34 @@ void Flashcard::OutputCardID()
 std::cout << card_id << std::endl;
 }
 
+Flashcard& Flashcard::operator=(const Flashcard& other)
+{
+if(this == &other)   // copying onto itself does nothing
+    return *this;
+
+card_id = other.card_id;
+contents = other.contents;
+
+return *this;
+}
+
+int Flashcard::operator==(const Flashcard& other) const
+{
+return contents.type == other.contents.type && contents.question == other.contents.question && contents.answer == other.contents.answer;
+}
+
+Flashcard_Types FindCardType(CardContents card)
+{
+size_t colon = card.question.find(':');   // end of the type label
+
+if (colon == std::string::npos)
+    return FLASHCARD_TYPE_COUNT;
+
+std::string label = card.question.substr(0, colon);   // the label before the colon
+
+return getLabelType(label);
+}
+
 FlashcardManager::FlashcardManager()
 {
 
@@ -235,14 +263,40 @@ while ((pos = text.find(beginTag, pos)) != std::string::npos)   // find the star
 return flashcards;
 }
 
-Flashcard_Types FindCardType(CardContents card)
+std::vector<Flashcard> WriteFlashcardsToFile(const char *filename, std::vector<Flashcard> flashcards)
 {
-size_t colon = card.question.find(':');   // end of the type label
+std::vector<std::string> lines;   // the lines to write, two per flashcard
 
-if (colon == std::string::npos)
-    return FLASHCARD_TYPE_COUNT;
+for (Flashcard card : flashcards)   // go through every flashcard
+    {
+    CardContents cardconts = card.GetCardContents();   // the question, answer and type of this card
+    std::string id = std::to_string(card.GetCardID());   // the id goes at the start of both lines
+    std::string label = getTypeLabel(cardconts.type);   // the type label, empty if the card has no known type
 
-std::string label = card.question.substr(0, colon);   // the label before the colon
+    if(label.empty())   // no type, so the question is written on its own
+        lines.push_back(id + "Q: " + cardconts.question);
+    else
+        lines.push_back(id + "Q: " + label + ": " + cardconts.question);   // label goes before the question, as the reader expects
+    lines.push_back(id + "A: " + cardconts.answer);   // the answer on the line after
+    }
 
-return getLabelType(label);
+WriteLinesToFile(filename, lines);   // write each line to the file
+return flashcards;   // hand the flashcards back
+}
+
+void UpdateFlashcards(std::vector<Flashcard> &flashcards, const std::vector<Flashcard> new_cards)
+{
+const std::vector<Flashcard> oldcards = flashcards;
+
+for(Flashcard ncard : new_cards)
+    {
+    int new_card = 1;
+
+    for(Flashcard card : oldcards)
+        if(card == ncard)
+            new_card = 0;
+    
+    if(new_card)
+        flashcards.push_back(ncard);
+    }
 }

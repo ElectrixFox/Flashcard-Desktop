@@ -79,9 +79,29 @@ for(Flashcard card : flashcards)
 
 }
 
+void ReadWriteTest()
+{
+std::vector<Flashcard> flashcards = ReadFlashcardsFromTexFile("sample.tex");
+std::cout << flashcards.size();
+for(Flashcard card : flashcards)
+    {
+    std::cout << "\n";
+    card.OutputCardID();
+    card.OutputCardType();
+    card.OutputCardContents();
+    }
+
+WriteFlashcardsToFile("test2.txt", flashcards);
+}
+
+void AddTest()
+{
+
+}
+
 int main(int argc, char const *argv[])
 {
-ReadandOutputTest();
+ReadWriteTest();
 
 return 0;
 }

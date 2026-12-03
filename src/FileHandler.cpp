@@ -12,6 +12,20 @@ file << data;   // write the data to the file
 file.close();   // close the file
 }
 
+void WriteLinesToFile(const std::string filename, const std::vector<std::string> lines)
+{
+std::fstream file;  // the file
+file.open(filename, std::ios::out); // open the file in write mode
+
+if(!file.is_open())  // check if the file is open if not then return
+    return;
+
+for(std::string line : lines)
+    file << (line + "\n");   // write the data to the file
+
+file.close();   // close the file
+}
+
 const std::string ReadFromFile(const std::string filename)
 {
 std::fstream file;  // the file
@@ -29,7 +43,6 @@ while(!file.eof())  // read the data from the file
 file.close();   // close the file
 return data;   // return the data
 }
-
 
 const std::vector<std::string> ReadLinesFromFile(const std::string filename)
 {

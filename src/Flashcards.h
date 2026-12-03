@@ -46,6 +46,24 @@ class Flashcard
     void OutputCardType();
     void OutputCardID();
 
+    /**
+     * Copies the ID and contents of another flashcard into this one.
+     * @param other the flashcard to copy from
+     * @returns a reference to this flashcard
+     * @note the ID is copied too, so both cards end up with the same ID
+     */
+    Flashcard& operator=(const Flashcard& other);
+
+    /**
+     * Checks if two flashcards have the same question, answer and type.
+     * @param other the flashcard to compare with
+     * @returns 1 if the contents match, 0 otherwise
+     * @note the card ID is ignored, so cards read from different files can match
+     */
+    int operator==(const Flashcard& other) const;
+
+    
+
     private:
     unsigned int card_id;
     
@@ -53,10 +71,16 @@ class Flashcard
     char* data;
     };
 
+Flashcard_Types FindCardType(CardContents card);
+
 std::vector<Flashcard> CreateFlashcards(std::vector<CardContents> inpquestions);
 std::vector<Flashcard> ReadFlashcardsFromFile(const char* filename);
 std::vector<Flashcard> ReadFlashcardsFromTexFile(const char* filename);
-Flashcard_Types FindCardType(CardContents card);
+
+std::vector<Flashcard> WriteFlashcardsToFile(const char* filename, std::vector<Flashcard> flashcards);
+
+void UpdateFlashcards(std::vector<Flashcard>& flashcards, const std::vector<Flashcard> new_cards);
+
 
 class FlashcardManager
     {
