@@ -1,0 +1,21 @@
+0Q: Definition: Principal ideal
+0A: Let $R$ be a ring.
+    An ideal $I \subset R$ is principal if there exists $a \in R$ such that
+    \[
+    I = (a) = \{ar \mid r \in R\}.
+    \]
+1Q: Definition: PID
+1A: An integral domain $R$ is called a \textbf{PID} if every ideal $I \subset R$ is principal.
+2Q: Theorem: Gauss' lemma
+2A: $f(x) \in \Z[x]$ monic,
+    suppose $f(x) = g(x)h(x)$ with $g, h \in \Q[x]$ monic.
+    Then $g, h \in \Z[x]$.
+3Q: Theorem: Lagrange's theorem
+3A: Let $G$ be a finite group and $H \subset G$ a subgroup.
+    Then $|H| \mid |G|$.
+4Q: Theorem: Fermat's little theorem
+4A: $p$ prime and let $a \in \Z$ such that $p \nmid a$.
+    Then
+    \[
+    a ^ {p - 1} \equiv 1\pmod{p}.
+    \]
