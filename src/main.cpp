@@ -96,12 +96,28 @@ WriteFlashcardsToFile("test2.txt", flashcards);
 
 void AddTest()
 {
+std::vector<Flashcard> flashcards = ReadFlashcardsFromFile("test.txt");
+std::vector<Flashcard> new_cards = ReadFlashcardsFromTexFile("sample2.tex");
+AddNewFlashcards(flashcards, new_cards);
 
+WriteFlashcardsToFile("test3.txt", flashcards);
 }
 
 int main(int argc, char const *argv[])
 {
-ReadWriteTest();
+// AddTest();
+
+std::vector<Flashcard> flashcards = ReadFlashcardsFromTexFile("sample.tex");
+std::vector<Flashcard> new_cards = ReadFlashcardsFromTexFile("sample2.tex");
+
+for (int i = 0; i < 3; i++)
+    {
+    int res = flashcards[i].cardCompare(new_cards[i]);
+
+    std::cout << "Test " << i << ": " << res << std::endl;
+    }
+
+
 
 return 0;
 }

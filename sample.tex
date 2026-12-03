@@ -1,17 +1,17 @@
-\begin{flashcard}[Definition]{Invertible element}
+\begin{flashcard}[Definition]{Invertible elemen}
     $R$ a ring,
     $a \in R$ is invertible or a unit in $R$ if there exists $b \in R$ such that $ab = ba = 1$.
 \end{flashcard}
 
 \begin{flashcard}[Definition]
     {
-    What is the set of units of a ring $R$?
+    What is the set of units of a ring $R$
     }
 
     $R ^ {\times}$.
 \end{flashcard}
 
-\begin{flashcard}[Definition]{Irreducible element}
+\begin{flashcard}[Theorem]{Irreducible element}
     $R$ a ring,
     $r \in R$ is irreducible if it satisfies:
     \begin{enumerate}[label = (\roman*)]
@@ -20,125 +20,4 @@
         for some $a, b \in R$,
         then $a$ or $b$ is a unit.
     \end{enumerate}
-\end{flashcard}
-
-\begin{flashcard}[Definition]{Prime element}
-    $R$ commutative ring,
-    $x \in R$ is called prime if the following hold:
-    \begin{enumerate}[label = (\roman*)]
-        \item $x$ is non-zero and not a unit.
-        \item If $x \mid ab$,
-        for $a, b \in R$,
-        then $x \mid a$ or $x \mid b$.
-    \end{enumerate}
-\end{flashcard}
-
-\begin{flashcard}[Definition]{Ring homomorphism}
-    $R, S$ rings.
-    A map $\varphi : R \to S$ is called a ring \textbf{homomorphism} if:
-    $a, b \in R$ then
-    \begin{enumerate}[label = (\roman*)]
-        \item $\varphi(a + b) = \varphi(a) + \varphi(b)$.
-        
-        \item $\varphi(ab) = \varphi(a)\varphi(b)$.
-
-        \item $\varphi(1) = 1$.
-    \end{enumerate}
-    if $\varphi$ is \textbf{bijective} then it is called an \textbf{isomorphism}.
-\end{flashcard}
-
-\begin{flashcard}[Proposition]{Rational root test}
-    If a degree $n$ polynomial
-    \[
-    f(x) = a_nx ^ n + a_{n - 1}x ^ {n - 1} + \dotsi + a_1x + a_0 \in \Z[x]
-    \]
-    has a rational root $b / c \in \Q$ where $\gcd(b, c) = 1$,
-    then $b \mid a_0$ and $c \mid a_n$.
-\end{flashcard}
-
-\begin{flashcard}[Definition]{Ideal}
-    $I \subset R$ is called an ideal in $R$ if:
-    
-    \begin{enumerate}[label = (\roman*)]
-        \item $0 \in I$,
-
-        \item if $r, s \in I$ then $r \pm s \in I$,
-
-        \item if $a \in I$ and $r \in R$ then $a \cdot r \in I$.
-    \end{enumerate}
-\end{flashcard}
-
-\begin{flashcard}[Proposition]{Eisenstein's Criterion}
-    Suppose $f$ is a polynomial with integer coefficients
-    \[
-    f(x) = a_nx ^ n + a_{n - 1}x ^ {n - 1} + \dotsi + a_1x + a_0 \in \Z[x]\qquad\text{with } a_n \neq 0.
-    \]
-    If there is a prime $p \in \Z$ such that
-    \[
-    p \mid a_0, p \mid a_1, \dotsc, p \mid a_{n - 1}\qquad\text{but } p \nmid a_n\quad\text{and}\qquad p ^ 2\nmid a_0
-    \]
-    then $f(x)$ is irreducible in $\Q[x]$.
-\end{flashcard}
-
-\begin{flashcard}[Definition]{Proper ideal}
-    $R$ commutative ring,
-    $I \subset R$ a proper ideal if $I \neq R$.
-\end{flashcard}
-  
-\begin{flashcard}[Definition]{Prime ideal}
-    $R$ commutative ring,
-    $I \subset R$ a proper ideal.
-    $I$ is prime if for all $a, b \in R$ such that $ab \in I$,
-    we have $a \in I$ or $b \in I$.
-\end{flashcard}
-
-\begin{flashcard}[Definition]{Maximal ideal}
-    $R$ commutative ring,
-    $I \subset R$ a proper ideal.
-    Ideal $I$ called maximal if only ideals of $R$ containing $I$ are $I$ itself and $R$.
-\end{flashcard}
-
-\begin{flashcard}[Proposition]
-    {
-    Ideal types relating to properties of commutative ring $R$
-    }
-
-    $R$ a commutative ring and $I$ an ideal.
-    
-    \begin{enumerate}[label = (\roman*)]
-        \item $I$ is prime if and only if $R / I$ is an integral domain.
-        
-        \item $I$ is maximal if and only if $R / I$ is a field.
-    \end{enumerate}
-\end{flashcard}
-
-\begin{flashcard}[Definition]{Principal ideal}
-    Let $R$ be a ring.
-    An ideal $I \subset R$ is principal if there exists $a \in R$ such that
-    \[
-    I = (a) = \{ar \mid r \in R\}.
-    \]
-\end{flashcard}
-
-\begin{flashcard}[Definition]{PID}
-    An integral domain $R$ is called a \textbf{PID} if every ideal $I \subset R$ is principal.
-\end{flashcard}
-
-\begin{flashcard}[Theorem]{Gauss' lemma}
-    $f(x) \in \Z[x]$ monic,
-    suppose $f(x) = g(x)h(x)$ with $g, h \in \Q[x]$ monic.
-    Then $g, h \in \Z[x]$.
-\end{flashcard}
-
-\begin{flashcard}[Theorem]{Lagrange's theorem}
-    Let $G$ be a finite group and $H \subset G$ a subgroup.
-    Then $|H| \mid |G|$.
-\end{flashcard}
-
-\begin{flashcard}[Theorem]{Fermat's little theorem}
-    $p$ prime and let $a \in \Z$ such that $p \nmid a$.
-    Then
-    \[
-    a ^ {p - 1} \equiv 1\pmod{p}.
-    \]
 \end{flashcard}

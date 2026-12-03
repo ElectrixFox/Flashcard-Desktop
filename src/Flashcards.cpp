@@ -87,6 +87,21 @@ int Flashcard::operator==(const Flashcard& other) const
 return contents.type == other.contents.type && contents.question == other.contents.question && contents.answer == other.contents.answer;
 }
 
+int Flashcard::cardCompare(const Flashcard& other) const
+{
+// front | back | type
+int res = 0x000;
+
+std::cout << ((contents.question == other.contents.question) << 2);   // checking the front
+std::cout << ((contents.answer == other.contents.answer) << 1);   // checking the back
+std::cout << ((contents.type == other.contents.type));    // checking the type
+res |= ((contents.question == other.contents.question) << 2);   // checking the front
+res |= ((contents.answer == other.contents.answer) << 1);   // checking the back
+res |= ((contents.type == other.contents.type));    // checking the type
+
+return res;
+}
+
 Flashcard_Types FindCardType(CardContents card)
 {
 size_t colon = card.question.find(':');   // end of the type label
@@ -284,12 +299,13 @@ WriteLinesToFile(filename, lines);   // write each line to the file
 return flashcards;   // hand the flashcards back
 }
 
-void UpdateFlashcards(std::vector<Flashcard> &flashcards, const std::vector<Flashcard> new_cards)
+void AddNewFlashcards(std::vector<Flashcard> &flashcards, const std::vector<Flashcard> new_cards)
 {
 const std::vector<Flashcard> oldcards = flashcards;
 
 for(Flashcard ncard : new_cards)
     {
+    static int count = 0;
     int new_card = 1;
 
     for(Flashcard card : oldcards)
@@ -297,6 +313,30 @@ for(Flashcard ncard : new_cards)
             new_card = 0;
     
     if(new_card)
+        {
+        std::cout << "New card: " << ++count << std::endl;
         flashcards.push_back(ncard);
+        }
+    }
+}
+
+void UpdateFlashcards(std::vector<Flashcard> &flashcards, const std::vector<Flashcard> new_cards)
+{
+const std::vector<Flashcard> oldcards = flashcards;
+
+for(Flashcard ncard : new_cards)
+    {
+    static int count = 0;
+    int new_card = 1;
+
+    for(Flashcard card : oldcards)
+        if(card == ncard)
+            new_card = 0;
+    
+    if(new_card)
+        {
+        std::cout << "New card: " << ++count << std::endl;
+        flashcards.push_back(ncard);
+        }
     }
 }

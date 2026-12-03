@@ -22,6 +22,13 @@ enum Flashcard_Types
     FLASHCARD_TYPE_COUNT
     };
 
+enum Flashcard_Equivalencies
+    {
+    FLASHCARD_FRONT = 0x100,
+    FLASHCARD_BACK = 0x010,
+    FLASHCARD_TYPE = 0x001
+    };
+
 struct CardContents
     {
     std::string question;
@@ -64,7 +71,9 @@ class Flashcard
 
     
 
+    int cardCompare(const Flashcard& other) const;
     private:
+
     unsigned int card_id;
     
     CardContents contents;
@@ -78,6 +87,8 @@ std::vector<Flashcard> ReadFlashcardsFromFile(const char* filename);
 std::vector<Flashcard> ReadFlashcardsFromTexFile(const char* filename);
 
 std::vector<Flashcard> WriteFlashcardsToFile(const char* filename, std::vector<Flashcard> flashcards);
+
+void AddNewFlashcards(std::vector<Flashcard>& flashcards, const std::vector<Flashcard> new_cards);
 
 void UpdateFlashcards(std::vector<Flashcard>& flashcards, const std::vector<Flashcard> new_cards);
 
