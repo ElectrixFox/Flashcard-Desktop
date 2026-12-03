@@ -2,10 +2,23 @@
 
 static unsigned int glob_id = 0;
 
-static std::map<std::string, Flashcard_Types> type_lookup =   // maps a type label to its enum value
+static std::map<std::string, Flashcard_Types> type_lookup =   // maps a lowercase type label to its enum value
     {
     {"Definition", FLASHCARD_TYPE_DEFINITION},
-    {"Theorem", FLASHCARD_TYPE_THEOREM}
+    {"Theorem", FLASHCARD_TYPE_THEOREM},
+    {"Lemma", FLASHCARD_TYPE_LEMMA},
+    {"Proposition", FLASHCARD_TYPE_PROPOSITION},
+    {"Corollary", FLASHCARD_TYPE_COROLLARY},
+    {"Remark", FLASHCARD_TYPE_REMARK},
+    {"Example", FLASHCARD_TYPE_EXAMPLE},
+    {"Problem", FLASHCARD_TYPE_PROBLEM},
+    {"Method", FLASHCARD_TYPE_METHOD},
+    {"Outline", FLASHCARD_TYPE_OUTLINE},
+    {"Solution", FLASHCARD_TYPE_SOLUTION},
+    {"Proof", FLASHCARD_TYPE_PROOF},
+    {"Claim", FLASHCARD_TYPE_CLAIM},
+    {"Conjecture", FLASHCARD_TYPE_CONJECTURE},
+    {"Axiom", FLASHCARD_TYPE_AXIOM}
     };
 
 static std::string getTypeLabel(Flashcard_Types type)
@@ -51,6 +64,11 @@ std::cout << contents.answer << std::endl;
 void Flashcard::OutputCardType()
 {
 std::cout << getTypeLabel(contents.type) << std::endl;
+}
+
+void Flashcard::OutputCardID()
+{
+std::cout << card_id << std::endl;
 }
 
 FlashcardManager::FlashcardManager()
@@ -135,6 +153,83 @@ for (unsigned int id = 0; id < questions.size(); id++)   // go through every id
             cardconts.question.erase(0, 1);
         }
     flashcards.push_back(Flashcard(id, cardconts));   // create a Flashcard with this id and add it to the vector
+    }
+
+return flashcards;
+}
+
+static std::string trimWhitespace(const std::string& str)   // removes spaces, tabs and line breaks from both ends
+{
+size_t first = str.find_first_not_of(" \t\r\n");   // first character that is not whitespace
+if (first == std::string::npos)   // the string is all whitespace
+    return "";
+
+size_t last = str.find_last_not_of(" \t\r\n");   // last character that is not whitespace
+return str.substr(first, last - first + 1);
+}
+
+std::vector<Flashcard> ReadFlashcardsFromTexFile(const char* filename)
+{
+std::vector<std::string> rawlines = ReadLinesFromFile(filename);   // read the data from the file
+
+std::string text;   // the whole file as one string, so a flashcard can span several lines
+for (std::string line : rawlines)   // go through every line in the file
+    {
+    if (!line.empty() && line.back() == '\r')   // drop the carriage return from CRLF line endings
+        line.pop_back();
+    text += line + "\n";   // add the line back with a plain newline
+    }
+
+const std::string beginTag = "\\begin{flashcard}";   // marks the start of a flashcard
+const std::string endTag = "\\end{flashcard}";   // marks the end of a flashcard
+
+std::vector<Flashcard> flashcards;   // the flashcards
+size_t pos = 0;   // where to look for the next flashcard
+while ((pos = text.find(beginTag, pos)) != std::string::npos)   // find the start of each flashcard
+    {
+    size_t bodystart = pos + beginTag.size();   // the text straight after \begin{flashcard}
+    size_t endpos = text.find(endTag, bodystart);   // the matching \end{flashcard}
+    if (endpos == std::string::npos)   // there is no end, so stop reading
+        break;
+
+    std::string body = text.substr(bodystart, endpos - bodystart);   // everything inside the flashcard environment
+    pos = endpos + endTag.size();   // carry on searching after this flashcard
+
+    CardContents cardconts;   // the contents of this flashcard
+    size_t i = body.find_first_not_of(" \t\r\n");   // skip the whitespace after \begin{flashcard}
+    if (i != std::string::npos && body[i] == '[')   // a type label in square brackets comes first
+        {
+        size_t labelend = body.find(']', i);   // end of the type label
+        if (labelend == std::string::npos)   // no closing bracket, so skip this flashcard
+            continue;
+
+        cardconts.type = getLabelType(trimWhitespace(body.substr(i + 1, labelend - i - 1)));   // unknown labels give FLASHCARD_TYPE_COUNT
+        i = labelend + 1;   // carry on after the closing bracket
+        }
+
+    size_t open = body.find_first_not_of(" \t\r\n", i);   // the question's opening curly brace, skipping whitespace
+    if (open == std::string::npos || body[open] != '{')   // the question must be in curly braces
+        continue;
+
+    int depth = 0;   // how many curly braces deep we are
+    size_t close = open;   // the matching closing curly brace
+    for (; close < body.size(); close++)   // find the matching brace, allowing nested braces
+        {
+        if (body[close] == '{')
+            depth++;
+        else if (body[close] == '}')
+            depth--;
+
+        if (depth == 0)
+            break;
+        }
+
+    if (close >= body.size())   // no matching closing brace, so skip this flashcard
+        continue;
+
+    cardconts.question = trimWhitespace(body.substr(open + 1, close - open - 1));   // the text inside the curly braces
+    cardconts.answer = trimWhitespace(body.substr(close + 1));   // the rest of the flashcard
+    flashcards.push_back(Flashcard(cardconts));   // create a Flashcard and add it to the vector
     }
 
 return flashcards;

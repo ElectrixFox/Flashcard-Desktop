@@ -67,11 +67,13 @@ WriteToFile("test.txt", data.c_str());
 
 void ReadandOutputTest()
 {
-std::vector<Flashcard> flashcards = ReadFlashcardsFromFile("test.txt");
+std::vector<Flashcard> flashcards = ReadFlashcardsFromTexFile("sample.tex");
+std::cout << flashcards.size();
 for(Flashcard card : flashcards)
     {
     std::cout << "\n";
     card.OutputCardID();
+    card.OutputCardType();
     card.OutputCardContents();
     }
 

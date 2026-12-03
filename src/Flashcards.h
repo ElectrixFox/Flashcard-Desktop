@@ -1,10 +1,24 @@
 #include "FileHandler.h"
 #include <map>
+#include <cctype>
 
 enum Flashcard_Types
     {
     FLASHCARD_TYPE_DEFINITION,
     FLASHCARD_TYPE_THEOREM,
+    FLASHCARD_TYPE_LEMMA,
+    FLASHCARD_TYPE_PROPOSITION,
+    FLASHCARD_TYPE_COROLLARY,
+    FLASHCARD_TYPE_REMARK,
+    FLASHCARD_TYPE_EXAMPLE,
+    FLASHCARD_TYPE_PROBLEM,
+    FLASHCARD_TYPE_METHOD,
+    FLASHCARD_TYPE_OUTLINE,
+    FLASHCARD_TYPE_SOLUTION,
+    FLASHCARD_TYPE_PROOF,
+    FLASHCARD_TYPE_CLAIM,
+    FLASHCARD_TYPE_CONJECTURE,
+    FLASHCARD_TYPE_AXIOM,
     FLASHCARD_TYPE_COUNT
     };
 
@@ -41,6 +55,7 @@ class Flashcard
 
 std::vector<Flashcard> CreateFlashcards(std::vector<CardContents> inpquestions);
 std::vector<Flashcard> ReadFlashcardsFromFile(const char* filename);
+std::vector<Flashcard> ReadFlashcardsFromTexFile(const char* filename);
 Flashcard_Types FindCardType(CardContents card);
 
 class FlashcardManager
