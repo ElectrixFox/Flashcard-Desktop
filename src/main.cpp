@@ -108,13 +108,15 @@ int main(int argc, char const *argv[])
 // AddTest();
 
 std::vector<Flashcard> flashcards = ReadFlashcardsFromTexFile("sample.tex");
-std::vector<Flashcard> new_cards = ReadFlashcardsFromTexFile("sample2.tex");
+std::vector<Flashcard> new_cards = ReadFlashcardsFromTexFile("sample3.tex");
 
 for (int i = 0; i < 3; i++)
     {
-    int res = flashcards[i].cardCompare(new_cards[i]);
+    // int res = flashcards[i].cardCompare(new_cards[i]);
 
-    std::cout << "Test " << i << ": " << res << std::endl;
+    UpdateFlashcards(flashcards, new_cards);
+
+    // std::cout << "Test " << i << ": " << res << std::endl;
     }
 
 

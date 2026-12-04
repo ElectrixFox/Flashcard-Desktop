@@ -90,11 +90,8 @@ return contents.type == other.contents.type && contents.question == other.conten
 int Flashcard::cardCompare(const Flashcard& other) const
 {
 // front | back | type
-int res = 0x000;
+int res = 0b000;
 
-std::cout << ((contents.question == other.contents.question) << 2);   // checking the front
-std::cout << ((contents.answer == other.contents.answer) << 1);   // checking the back
-std::cout << ((contents.type == other.contents.type));    // checking the type
 res |= ((contents.question == other.contents.question) << 2);   // checking the front
 res |= ((contents.answer == other.contents.answer) << 1);   // checking the back
 res |= ((contents.type == other.contents.type));    // checking the type
@@ -278,7 +275,7 @@ while ((pos = text.find(beginTag, pos)) != std::string::npos)   // find the star
 return flashcards;
 }
 
-std::vector<Flashcard> WriteFlashcardsToFile(const char *filename, std::vector<Flashcard> flashcards)
+std::vector<Flashcard> WriteFlashcardsToFile(const char* filename, std::vector<Flashcard> flashcards)
 {
 std::vector<std::string> lines;   // the lines to write, two per flashcard
 
@@ -299,7 +296,7 @@ WriteLinesToFile(filename, lines);   // write each line to the file
 return flashcards;   // hand the flashcards back
 }
 
-void AddNewFlashcards(std::vector<Flashcard> &flashcards, const std::vector<Flashcard> new_cards)
+void AddNewFlashcards(std::vector<Flashcard>& flashcards, const std::vector<Flashcard> new_cards)
 {
 const std::vector<Flashcard> oldcards = flashcards;
 
@@ -320,7 +317,7 @@ for(Flashcard ncard : new_cards)
     }
 }
 
-void UpdateFlashcards(std::vector<Flashcard> &flashcards, const std::vector<Flashcard> new_cards)
+void UpdateFlashcards(std::vector<Flashcard>& flashcards, const std::vector<Flashcard> new_cards, unsigned int flags)
 {
 const std::vector<Flashcard> oldcards = flashcards;
 
@@ -330,8 +327,25 @@ for(Flashcard ncard : new_cards)
     int new_card = 1;
 
     for(Flashcard card : oldcards)
+        {
+        unsigned int comp = card.cardCompare(ncard);
+
         if(card == ncard)
+            {
             new_card = 0;
+            break;
+            }
+        else if(comp & Flashcard_Equivalencies::FLASHCARD_FRONT)
+            {
+            std::cout << "Front different: " << card.GetCardID() << " - " << ncard.GetCardID() << std::endl;
+            new_card = 0;
+            }
+        else if(comp & Flashcard_Equivalencies::FLASHCARD_BACK)
+            {
+            std::cout << "Back different: " << card.GetCardID() << " - " << ncard.GetCardID() << std::endl;
+            new_card = 0;
+            }
+        }
     
     if(new_card)
         {

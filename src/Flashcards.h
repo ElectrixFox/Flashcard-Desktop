@@ -24,9 +24,9 @@ enum Flashcard_Types
 
 enum Flashcard_Equivalencies
     {
-    FLASHCARD_FRONT = 0x100,
-    FLASHCARD_BACK = 0x010,
-    FLASHCARD_TYPE = 0x001
+    FLASHCARD_FRONT = 0b100,
+    FLASHCARD_BACK = 0b010,
+    FLASHCARD_TYPE = 0b001
     };
 
 struct CardContents
@@ -90,7 +90,7 @@ std::vector<Flashcard> WriteFlashcardsToFile(const char* filename, std::vector<F
 
 void AddNewFlashcards(std::vector<Flashcard>& flashcards, const std::vector<Flashcard> new_cards);
 
-void UpdateFlashcards(std::vector<Flashcard>& flashcards, const std::vector<Flashcard> new_cards);
+void UpdateFlashcards(std::vector<Flashcard>& flashcards, const std::vector<Flashcard> new_cards, unsigned int flags = 0);
 
 
 class FlashcardManager

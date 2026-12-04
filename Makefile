@@ -6,7 +6,7 @@
 export PATH := /c/msys64/mingw64/bin:/usr/bin:$(PATH)
 
 CXX      := g++
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra
+CXXFLAGS := -std=c++17 -g -O2 -Wall -Wextra
 CPPFLAGS := -MMD -MP
 # -static lets the .exe run without the MSYS2 DLLs on PATH
 LDFLAGS  := -static
